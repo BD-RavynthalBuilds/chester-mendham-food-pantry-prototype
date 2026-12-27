@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Chester Mendham Food Pantry - website concept</title>
+<meta name="description" content="Concept website prototype for the Chester Mendham Food Pantry in Chester, NJ. Not the official site." />
+<style>
+  :root{
+    --bg:#e9e7e1; --island:#ffffff; --island-2:#f4f2ec; --ink:#23262b; --ink-soft:#4c5058;
+    --line:#d8d4c9; --green:#46663a; --green-deep:#37522e; --green-tint:#eef2e6;
+    --mustard:#b98a1f; --mustard-tint:#f7efda; --btn:#23262b; --btn-ink:#ffffff;
+    --shadow:0 2px 10px rgba(35,38,43,.08), 0 10px 28px rgba(35,38,43,.06);
+    --radius:14px;
+  }
+  body[data-theme="dark"]{
+    --bg:#101114; --island:#1b1d21; --island-2:#22242a; --ink:#eceae3; --ink-soft:#b9bcc2;
+    --line:#33363e; --green:#a9c493; --green-deep:#c2d8ae; --green-tint:#232b1f;
+    --mustard:#d9b45c; --mustard-tint:#2c2718; --btn:#f2f0ea; --btn-ink:#1b1d21;
+    --shadow:0 2px 10px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; line-height:1.2; color:var(--ink); margin:0 0 .5em}
+  h1{font-size:clamp(1.9rem,5vw,2.7rem)}
+  h2{font-size:clamp(1.4rem,3.4vw,1.8rem)}
+  h3{font-size:1.15rem}
+  p{margin:0 0 1em}
+  a{color:var(--green-deep); text-underline-offset:2px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--mustard); outline-offset:2px}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 16px}
+
+  /* Concept banner */
+  .concept-bar{background:var(--mustard-tint); color:var(--ink); border-bottom:1px solid var(--line); font-size:.92rem}
+  .concept-bar .wrap{padding-top:9px; padding-bottom:9px; display:flex; gap:10px; flex-wrap:wrap; align-items:baseline}
+  .concept-bar strong{color:var(--ink)}
+  .concept-bar a{font-weight:600}
+
+  /* Header */
+  header.site{background:var(--island); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:50}
+  .header-row{display:flex; align-items:center; gap:14px; padding-top:12px; padding-bottom:12px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); min-width:0; flex:1}
+  .logo-slot{
+    flex:0 0 auto; width:56px; height:56px; border:2px dashed var(--mustard); border-radius:8px;
+    background:var(--mustard-tint); color:var(--ink-soft); display:flex; align-items:center; justify-content:center;
+    text-align:center; font-size:.6rem; line-height:1.25; padding:3px; font-weight:600;
+  }
+  .wordmark{font-family:Georgia,"Times New Roman",serif; font-size:1.22rem; font-weight:700; line-height:1.15; color:var(--ink)}
+  .wordmark small{display:block; font-family:inherit; font-size:.82rem; font-weight:400; color:var(--ink-soft); margin-top:2px}
+  .header-actions{display:flex; gap:8px; align-items:center; flex:0 0 auto}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:44px; padding:10px 18px; border-radius:6px; border:1px solid var(--btn);
+    background:var(--btn); color:var(--btn-ink); font:inherit; font-weight:600; font-size:.98rem;
+    text-decoration:none; cursor:pointer; text-align:center;
+  }
+  .btn:hover{text-decoration:underline; text-underline-offset:3px}
+  .btn.secondary{background:var(--island); color:var(--ink); border-color:var(--ink-soft)}
+  .btn.small{min-height:40px; padding:7px 14px; font-size:.92rem}
+  .icon-btn{
+    min-width:44px; min-height:44px; padding:8px 12px; border-radius:6px; cursor:pointer;
+    background:var(--island); color:var(--ink); border:1px solid var(--ink-soft); font:inherit; font-weight:600; font-size:.95rem;
+  }
+  nav.main{background:var(--island); border-top:1px solid var(--line)}
+  nav.main[hidden]{display:none}
+  nav.main ul{list-style:none; margin:0; padding:10px 0 14px; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:4px 18px}
+  nav.main a{
+    display:flex; align-items:center; min-height:44px; padding:8px 10px; border-radius:6px;
+    color:var(--ink); text-decoration:none; font-weight:600;
+  }
+  nav.main a small{display:block; font-weight:400; color:var(--ink-soft); font-size:.86rem}
+  nav.main a:hover{background:var(--island-2)}
+  nav.main a[aria-current="page"]{background:var(--green-tint); box-shadow:inset 3px 0 0 var(--green)}
+
+  /* Pages + islands */
+  main{padding:22px 0 10px}
+  .page{display:none}
+  .page.active{display:block}
+  .island{background:var(--island); border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(20px,4vw,38px); margin-bottom:20px}
+  .island.tint{background:var(--green-tint)}
+  .island.mustard{background:var(--mustard-tint)}
+  .rule{width:56px; height:4px; background:var(--mustard); border-radius:2px; margin:0 0 16px}
+  .lede{font-size:1.13rem; color:var(--ink)}
+  .muted{color:var(--ink-soft)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .grid2>.island,.grid3>.island{margin-bottom:0}
+  .stack>*+*{margin-top:20px}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  ul.plain{margin:0 0 1em; padding-left:1.2em}
+  ul.plain li{margin-bottom:.35em}
+  .checklist{list-style:none; margin:0; padding:0}
+  .checklist li{padding:9px 0 9px 30px; position:relative; border-bottom:1px solid var(--line)}
+  .checklist li:last-child{border-bottom:none}
+  .checklist li::before{content:"✓"; position:absolute; left:2px; color:var(--green); font-weight:700}
+  .tag{display:inline-block; background:var(--mustard-tint); color:var(--ink); border:1px solid var(--mustard);
+       border-radius:4px; padding:1px 8px; font-size:.82rem; font-weight:600; margin-bottom:10px}
+  /* Dark mode: keep the homepage "Seasonal update" label plain and flat */
+  body[data-theme="dark"] #page-home .tag{background:transparent; border-color:var(--line); color:var(--ink-soft)}
+  .fact-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:18px}
+  .fact{background:var(--island-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px}
+  .fact b{display:block; font-family:Georgia,serif; font-size:1.35rem; color:var(--ink)}
+  .fact span{color:var(--ink-soft); font-size:.94rem}
+
+  /* Labeled photo placeholders */
+  .photo-slot{
+    background:var(--green-tint); border:2px dashed var(--green); border-radius:10px;
+    min-height:210px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; text-align:center; padding:22px; color:var(--ink-soft);
+  }
+  .photo-slot .ph-icon{font-size:1.7rem; line-height:1}
+  .photo-slot b{color:var(--ink); font-size:.98rem}
+  .photo-slot span{font-size:.88rem; max-width:34ch}
+  .photo-slot.tall{min-height:300px}
+
+  .video-slot{background:var(--island-2); border:2px dashed var(--ink-soft); border-radius:10px;
+    min-height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:8px; text-align:center; padding:24px; color:var(--ink-soft)}
+  .video-slot b{color:var(--ink)}
+
+  .partner-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
+  .partner-list li{background:var(--island-2); border:1px solid var(--line); border-radius:8px; padding:12px 14px; font-weight:600; color:var(--ink)}
+  .partner-list li small{display:block; font-weight:400; color:var(--ink-soft)}
+
+  details{background:var(--island); border:1px solid var(--line); border-radius:10px; padding:4px 18px; margin-bottom:10px}
+  summary{cursor:pointer; font-weight:600; color:var(--ink); padding:12px 0; min-height:44px; display:flex; align-items:center}
+  details p{color:var(--ink)}
+
+  form.contact{display:grid; gap:14px}
+  form.contact label{font-weight:600; color:var(--ink); display:grid; gap:6px}
+  form.contact input,form.contact textarea{
+    font:inherit; color:var(--ink); background:var(--island); border:1px solid var(--ink-soft);
+    border-radius:6px; padding:11px 12px; min-height:44px; width:100%;
+  }
+  .notice{background:var(--mustard-tint); border:1px solid var(--mustard); border-radius:10px; padding:16px 18px; color:var(--ink)}
+  .notice p:last-child{margin-bottom:0}
+
+  footer.site{background:var(--island); border-top:1px solid var(--line); margin-top:26px}
+  .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:26px; padding-top:30px; padding-bottom:10px}
+  footer.site h3{font-size:1rem}
+  footer.site ul{list-style:none; margin:0; padding:0}
+  footer.site li{margin-bottom:4px}
+  footer.site a{display:inline-flex; align-items:center; min-height:36px; color:var(--ink)}
+  .footer-base{border-top:1px solid var(--line); padding-top:14px; padding-bottom:22px; color:var(--ink-soft); font-size:.92rem}
+  .footer-base p{margin-bottom:.4em}
+
+  @media (max-width:760px){
+    body{font-size:16px}
+    .grid2,.grid3,.footer-grid{grid-template-columns:1fr}
+    .wordmark{font-size:1.05rem}
+    .wordmark small{display:none}
+    .logo-slot{width:48px;height:48px}
+    .header-actions .btn{display:none}
+    .btn-row .btn{flex:1 1 100%}
+    nav.main ul{grid-template-columns:1fr}
+    .photo-slot.tall{min-height:220px}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<div class="concept-bar">
+  <div class="wrap">
+    <span><strong>Concept prototype.</strong> This is a sample redesign prepared for the Chester Mendham Food Pantry. It is not their official website.</span>
+    <a href="https://www.chestermendhamfp.com/" target="_blank" rel="noopener">Visit the official site</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-row">
+    <a class="brand" href="#home" aria-label="Chester Mendham Food Pantry - home">
+      <span class="logo-slot" aria-hidden="true">Logo<br>goes<br>here</span>
+      <span class="wordmark">Chester Mendham Food Pantry
+        <small>Neighbors helping neighbors in the Chesters and Mendhams</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="btn small" href="#donate">Donate</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-pressed="false" title="Switch color theme">Dark</button>
+      <button class="icon-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu ☰</button>
+    </div>
+  </div>
+  <nav class="main" id="mainNav" hidden aria-label="Main">
+    <div class="wrap">
+      <ul>
+        <li><a href="#home" data-page="home"><span>Home<small>Start here</small></span></a></li>
+        <li><a href="#get-help" data-page="get-help"><span>Get help<small>Intake forms in English and Spanish</small></span></a></li>
+        <li><a href="#donate" data-page="donate"><span>Donate money<small>PayPal or check by mail</small></span></a></li>
+        <li><a href="#food-donations" data-page="food-donations"><span>Donate food &amp; supplies<small>What's needed and where to drop off</small></span></a></li>
+        <li><a href="#volunteer" data-page="volunteer"><span>Volunteer<small>Sort, pick up, deliver, host a drive</small></span></a></li>
+        <li><a href="#partners" data-page="partners"><span>Our partners<small>Schools, churches, businesses, towns</small></span></a></li>
+        <li><a href="#about" data-page="about"><span>About us<small>Our story since the early 2000s</small></span></a></li>
+        <li><a href="#faq" data-page="faq"><span>Common questions<small>Hours, eligibility, donations</small></span></a></li>
+        <li><a href="#contact" data-page="contact"><span>Contact<small>Address, phone, email, directions</small></span></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<section class="page" id="page-home" aria-label="Home">
+  <div class="island">
+    <div class="grid2" style="align-items:center">
+      <div>
+        <div class="rule"></div>
+        <h1>Food and supplies for our neighbors, from our neighbors.</h1>
+        <p class="lede">The Chester Mendham Food Pantry provides supplemental food, toiletries, and household supplies to families in the Chesters and Mendhams who are going through a hard stretch.</p>
+        <p>We are a volunteer-run nonprofit, supported almost entirely by local donations, with no corporate backing, just this community looking out for its own.</p>
+        <div class="btn-row">
+          <a class="btn" href="#get-help">I need help</a>
+          <a class="btn" href="#donate">I want to give</a>
+        </div>
+      </div>
+      <div class="photo-slot tall" role="img" aria-label="Placeholder for a photo of the pantry">
+        <span class="ph-icon" aria-hidden="true">▦</span>
+        <b>Photo placeholder</b>
+        <span>A real photo of the pantry shelves or volunteers would go here.</span>
+      </div>
+    </div>
+    <div class="fact-row">
+      <div class="fact"><b>70+ families</b><span>currently receiving supplemental groceries and supplies</span></div>
+      <div class="fact"><b>Wednesdays, 9-11 AM</b><span>open hours at 100 North Road, Chester</span></div>
+      <div class="fact"><b>Since the early 2000s</b><span>started in a Chester basement, now at Highlands Ridge Park</span></div>
+      <div class="fact"><b>100% local</b><span>funded by donations from Chester and Mendham neighbors</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="island tint">
+      <h2>Need a hand?</h2>
+      <p>If groceries are getting hard to cover, please reach out. Fill out a short intake form, in English or Spanish, and we'll follow up about getting supplemental food and supplies to your family.</p>
+      <p class="muted">Asking is confidential, and there's no shame in it. That's what the pantry is here for.</p>
+      <div class="btn-row"><a class="btn" href="#get-help">Get help</a></div>
+    </div>
+    <div class="island mustard">
+      <h2>Want to help?</h2>
+      <p>Pick up a few extra items on your next grocery run, drop them in a collection bin around town, give through PayPal, or volunteer a few hours. Every bit goes straight to a local family.</p>
+      <div class="btn-row">
+        <a class="btn" href="#food-donations">Donate food</a>
+        <a class="btn secondary" href="#volunteer">Volunteer</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="island" style="margin-top:20px">
+    <span class="tag">Seasonal update</span>
+    <h2>Filling the shelves after the holidays</h2>
+    <p>Thank you to everyone who helped put a bountiful Thanksgiving on the table for more than 70 of our neighbors, and to everyone who adopted families and provided gifts and gift cards for our December holiday distribution.</p>
+    <p>As we head into the new year, our focus is refilling depleted shelves while we continue adding new clients almost weekly. Picking a few items off our most-needed list, or making one or two items a regular donation, makes a real difference.</p>
+    <div class="btn-row"><a class="btn secondary" href="#food-donations">See what's needed most</a></div>
+  </div>
+
+  <div class="island">
+    <h2>A look inside the pantry</h2>
+    <p>Our volunteers at work, and behind-the-scenes footage from a food delivery day.</p>
+    <div class="video-slot">
+      <span style="font-size:1.8rem" aria-hidden="true">▶</span>
+      <b>Video placeholder</b>
+      <span>The pantry's existing video would be embedded here.</span>
+      <a class="btn secondary small" href="https://www.chestermendhamfp.com/media.html" target="_blank" rel="noopener">Watch it on the current site</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GET HELP ================= -->
+<section class="page" id="page-get-help" aria-label="Get help">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>Get help</h1>
+    <p class="lede">If you live in Chester Township, Chester Borough, Mendham Borough, or Mendham Township and need help covering groceries, the pantry can supplement your family's food, toiletries, and household supplies.</p>
+    <p>The first step is a short intake form. Choose the language you're most comfortable with:</p>
+    <div class="btn-row">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf3kEF1jnJ4aiSODB4W_MRTtbdxFynAFBrwXc7WkpioEZ6VVg/viewform?usp=sf_link" target="_blank" rel="noopener">English intake form</a>
+      <a class="btn" href="https://forms.gle/Q1L3D5zuYjUePE9F7" target="_blank" rel="noopener">Formulario en español</a>
+    </div>
+    <p class="muted" style="margin-top:14px">Prefer to talk first? Email us at <a href="mailto:chestermendhamfoodpantry@gmail.com">chestermendhamfoodpantry@gmail.com</a> or message us on <a href="https://www.facebook.com/ChesterMendham-Food-Pantry-609816675732697/" target="_blank" rel="noopener">Facebook</a>. Email gets the quickest response. Our phone, (862) 419-3373, isn't answered regularly.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="island">
+      <h2>What happens next</h2>
+      <ol class="plain">
+        <li><strong>Send the intake form</strong> (or an email) so we know how to reach you.</li>
+        <li><strong>We'll follow up</strong> to talk through your family's needs.</li>
+        <li><strong>Pick up or delivery</strong>: volunteers sort and deliver food, and we'll work out what fits your situation.</li>
+      </ol>
+      <p class="muted">Our regular hours are Wednesdays, 9-11 AM, at 100 North Road in Chester (Highlands Ridge Park). Holiday hours vary.</p>
+    </div>
+    <div class="island tint">
+      <h2>A note from us</h2>
+      <p>We know asking for help isn't easy. Most of our clients are working neighbors hit by rising prices, a job loss, or an unexpected bill. The pantry exists so a rough patch doesn't become a crisis.</p>
+      <p>Everything you share with us stays with us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DONATE ================= -->
+<section class="page" id="page-donate" aria-label="Donate money">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>Donate money</h1>
+    <p class="lede">Monetary donations let us buy exactly what's missing from the shelves: fresh items, hygiene products, and the staples families ask for most.</p>
+    <p>The Chester Mendham Food Pantry is a 501(c)(3) nonprofit, so donations are tax-deductible. We depend solely on local donations. We're not supported by corporations. It's this community that keeps the pantry stocked for 70+ families.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=4XQ6YVUJP7RCS" target="_blank" rel="noopener">Donate with PayPal</a>
+      <a class="btn secondary" href="#food-donations">Donate food instead</a>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="island">
+      <h2>Prefer to mail a check?</h2>
+      <p>Checks can be mailed to:</p>
+      <p><strong>Chester Mendham Food Pantry<br>P.O. Box 694<br>Chester, NJ 07930</strong></p>
+      <div class="notice"><p>Please don't mail anything to our physical address at 100 North Road. We can't receive mail there.</p></div>
+    </div>
+    <div class="island tint">
+      <h2>Where your gift goes</h2>
+      <ul class="checklist">
+        <li>Supplemental groceries for 70+ local families</li>
+        <li>Toiletries, hygiene, and household supplies</li>
+        <li>Holiday distributions: Thanksgiving and December</li>
+        <li>Keeping shelves stocked as new clients join almost weekly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOD DONATIONS ================= -->
+<section class="page" id="page-food-donations" aria-label="Donate food and supplies">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>Donate food &amp; supplies</h1>
+    <p class="lede">We gratefully accept non-perishable food, hygiene products, health and beauty aids, and paper products. We can't accept anything opened or past its expiration date, and please don't leave perishable items in collection bins. They'll spoil before we can use them.</p>
+  </div>
+
+  <div class="island mustard">
+    <span class="tag">Most needed right now</span>
+    <h2>Current needs</h2>
+    <p>We're supplementing over 70 families, and with prices still climbing we expect that number to grow. The items we need most:</p>
+    <div class="grid2">
+      <ul class="checklist">
+        <li>Snacks and drinks</li>
+        <li>Pancake mix and syrup</li>
+        <li>Peanut butter and jelly</li>
+        <li>Coffee and tea</li>
+        <li>Plain rice</li>
+      </ul>
+      <ul class="checklist">
+        <li>Shampoo and conditioner</li>
+        <li>Body wash</li>
+        <li>Razors and shaving supplies</li>
+        <li>Deodorant</li>
+        <li>Feminine hygiene products</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="island">
+      <h2>Always-needed staples</h2>
+      <ul class="checklist">
+        <li>Coffee and cooking oil</li>
+        <li>Crackers and cookies</li>
+        <li>Cereal and condiments (mayo, mustard, ketchup, dressing, BBQ sauce)</li>
+        <li>Canned meats, stews, and chili</li>
+        <li>Dish detergent and laundry detergent</li>
+        <li>Paper towels and toilet paper</li>
+        <li>Pet food</li>
+      </ul>
+      <p class="muted" style="margin-top:12px"><strong>We need less of:</strong> pasta, canned beans, and matzoh crackers. Our shelves are already full of those.</p>
+    </div>
+    <div class="island">
+      <h2>Where to drop off</h2>
+      <p>Collection bins are located at:</p>
+      <ul class="checklist">
+        <li>Chester ShopRite (on your way out)</li>
+        <li>Chester Library</li>
+        <li>Community Presbyterian Church</li>
+        <li>Mendham Borough Library</li>
+        <li>Mendham Township Library</li>
+        <li>Wicker Basket, Mendham</li>
+      </ul>
+      <p style="margin-top:12px">You can also deliver directly to the pantry at <strong>100 North Road, Chester</strong>, on <strong>Wednesdays from 9-11 AM</strong>.</p>
+      <div class="notice"><p>Please don't leave items outside the pantry at other times. The building isn't monitored, and donations left outside can't be received.</p></div>
+    </div>
+  </div>
+
+  <div class="island" style="margin-top:20px">
+    <h2>Other ways to give goods</h2>
+    <div class="grid2">
+      <div>
+        <h3>Order online</h3>
+        <p>Amazon and other grocery deliveries can be shipped to <strong>CMFP c/o Eisenhardt, 3 Fieldcrest Rd., Chester, NJ</strong>. Our Amazon Wish List is another easy way to send exactly what's needed. Ask us for the link, or check our Facebook page.</p>
+      </div>
+      <div>
+        <h3>Host a collection</h3>
+        <p>Want to run a food drive with your neighbors, school, scout troop, or workplace? Contact us and we'll provide yard signs, collection bins, and a list of most-needed items.</p>
+        <div class="btn-row"><a class="btn secondary" href="#contact">Contact us about a drive</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOLUNTEER ================= -->
+<section class="page" id="page-volunteer" aria-label="Volunteer">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>Volunteer</h1>
+    <p class="lede">The pantry runs on volunteers, countless hardworking neighbors who sort donations, pick up food from donors, deliver groceries to families, staff collection bins, and run special distributions.</p>
+    <p>Most volunteer schedules are flexible, so you can choose the days that work for you.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://forms.gle/eJTQoKuQQfQvDVos8" target="_blank" rel="noopener">Volunteer sign-up form</a>
+      <a class="btn secondary" href="#contact">Ask a question first</a>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="island">
+      <h2>At the pantry</h2>
+      <p>Organize and sort incoming donations, stock shelves, and help prepare orders for families on Wednesday mornings.</p>
+    </div>
+    <div class="island">
+      <h2>On the road</h2>
+      <p>Pick up donations from collection bins and local donors, or drop off groceries directly to the families we serve.</p>
+    </div>
+    <div class="island">
+      <h2>Food drives</h2>
+      <p>Help run annual drives with schools, scouts, churches, and civic groups, or host a collection of your own.</p>
+    </div>
+  </div>
+
+  <div class="island" style="margin-top:20px">
+    <h2>Groups that run annual food drives</h2>
+    <ul class="partner-list">
+      <li>Mendham High School Service Club</li>
+      <li>Chester School District</li>
+      <li>Girl Scouts</li>
+      <li>Far Hills Country Day School</li>
+      <li>Mendham Jr. Women's Club</li>
+      <li>St. Lawrence Church</li>
+    </ul>
+    <div class="photo-slot" style="margin-top:20px" role="img" aria-label="Placeholder for a photo of volunteers">
+      <span class="ph-icon" aria-hidden="true">▦</span>
+      <b>Photo placeholder</b>
+      <span>A real photo of volunteers sorting or delivering would go here.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="page" id="page-partners" aria-label="Our partners">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>Our partners</h1>
+    <p class="lede">Just about every school, civic organization, business, and church in our community has supported the pantry in some way. These are some of them, and the list is always growing.</p>
+    <ul class="partner-list">
+      <li>Westmont Montessori School</li>
+      <li>Starbucks in Chester</li>
+      <li>Chester Library</li>
+      <li>ShopRite of Chester</li>
+      <li>Girl Scouts</li>
+      <li>Boy Scouts</li>
+      <li>Chester School District</li>
+      <li>West Morris Mendham High School</li>
+      <li>Panera Bread in Chester</li>
+      <li>Community Presbyterian Church</li>
+      <li>Stony Hill Farm</li>
+      <li>Congregational Church of Chester</li>
+      <li>The Church of the Messiah</li>
+      <li>Gill St. Bernards School</li>
+      <li>Chester Township</li>
+      <li>The Borough of Chester</li>
+      <li>Mendham Borough</li>
+      <li>Mendham Democrats</li>
+      <li>St. Lawrence Catholic Church</li>
+      <li>…and so many individual neighbors<small>Families who give food, funds, and time, week after week.</small></li>
+    </ul>
+    <p class="muted" style="margin-top:16px">Partner logos would appear here once we have each organization's current logo file.</p>
+  </div>
+
+  <div class="island tint">
+    <h2>Want to partner with us?</h2>
+    <p>Host a collection bin, run a food drive, or sponsor a holiday distribution. Email <a href="mailto:chestermendhamfoodpantry@gmail.com">chestermendhamfoodpantry@gmail.com</a> and we'll set it up.</p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="page-about" aria-label="About us">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>About us</h1>
+    <p class="lede"><strong>Our mission:</strong> to provide supplemental food, toiletries, household supplies, and other assistance to neighbors in need in Chester and Mendham.</p>
+    <div class="photo-slot" role="img" aria-label="Placeholder for a photo of the pantry building">
+      <span class="ph-icon" aria-hidden="true">▦</span>
+      <b>Photo placeholder</b>
+      <span>A real photo of the pantry at Highlands Ridge Park would go here.</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="island">
+      <h2>From the beginning</h2>
+      <p>In early 2000, Chester Township Mayor Ben Spinelli hosted quarterly meetings of representatives from the community's civic, religious, and educational organizations, the Coalition of Community Service Organizations, to coordinate resources and serve the community better.</p>
+      <p>They discovered several groups were duplicating efforts to help families during the holidays, and asked how those families could be supported all year long. The answer was a food pantry.</p>
+      <p>The effort was spearheaded by Buddy Castillo, chair of the Coalition. With help from the Chester Post Office, which hosted a food drive, the Chester Food Pantry began in the basement of the Spinelli home, run by three main volunteers: Buddy, community member Pat Durkin, and Jacki Spinelli.</p>
+    </div>
+    <div class="island">
+      <h2>Where we are now</h2>
+      <p>As need grew, the pantry moved several times before finding its current home in 2003: the back of the Highlands Building at Highlands Ridge Park, 100 North Road in Chester, in a building hosted by Chester Township.</p>
+      <p>We later expanded to serve residents of the Mendhams and became the Chester Mendham Food Pantry. Several years ago we became a registered nonprofit.</p>
+      <p>Today, led by Director Jacki Spinelli and powered by countless volunteers, the pantry supplements groceries and supplies for more than 70 families, sorting and delivering food, managing drives and collection bins, and running special holiday distributions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="page" id="page-faq" aria-label="Common questions">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>Common questions</h1>
+
+    <details open>
+      <summary>Who can get help from the pantry?</summary>
+      <p>Neighbors in the Chesters and Mendhams: Chester Township, Chester Borough, Mendham Borough, and Mendham Township. We're the only local pantry serving these towns. Start with our <a href="#get-help">intake form</a> in English or Spanish.</p>
+    </details>
+    <details>
+      <summary>When is the pantry open?</summary>
+      <p>Wednesdays from 9 to 11 AM at 100 North Road, Chester, NJ 07930 (Highlands Ridge Park). Hours vary around the holidays, so check our Facebook page for seasonal schedules.</p>
+    </details>
+    <details>
+      <summary>Can I drop off food outside of Wednesday hours?</summary>
+      <p>Please don't leave items outside the pantry. The building isn't monitored at other times, and donations left outside can't be received. Instead, use a collection bin at Chester ShopRite, Chester Library, Community Presbyterian Church, Mendham Borough Library, Mendham Township Library, or Wicker Basket in Mendham.</p>
+    </details>
+    <details>
+      <summary>What food can you accept?</summary>
+      <p>Non-perishable food, hygiene products, health and beauty aids, and paper products. We can't accept anything opened, expired, or perishable at collection bins. See our <a href="#food-donations">most-needed list</a> for what's in shortest supply.</p>
+    </details>
+    <details>
+      <summary>How do I donate money?</summary>
+      <p>Through <a href="https://www.paypal.com/donate/?hosted_button_id=4XQ6YVUJP7RCS" target="_blank" rel="noopener">PayPal</a>, or by mailing a check to Chester Mendham Food Pantry, P.O. Box 694, Chester, NJ 07930. Please don't mail donations to our physical address. We can't receive mail there.</p>
+    </details>
+    <details>
+      <summary>Is my donation tax-deductible?</summary>
+      <p>The Chester Mendham Food Pantry is a 501(c)(3) nonprofit organization. Keep your PayPal receipt or cancelled check for your records, and contact us if you need anything further.</p>
+    </details>
+    <details>
+      <summary>Can I order groceries online and have them sent to you?</summary>
+      <p>Yes, Amazon and other deliveries can be shipped to CMFP c/o Eisenhardt, 3 Fieldcrest Rd., Chester, NJ. Our Amazon Wish List has current needs; ask us for the link or find it through our Facebook page.</p>
+    </details>
+    <details>
+      <summary>How do I volunteer or host a food drive?</summary>
+      <p>Fill out our <a href="https://forms.gle/eJTQoKuQQfQvDVos8" target="_blank" rel="noopener">volunteer sign-up form</a>. If you'd like to host a collection through your neighborhood, school, or organization, email us. We can provide yard signs, bins, and item lists.</p>
+    </details>
+    <details>
+      <summary>What's the fastest way to reach you?</summary>
+      <p>Email: <a href="mailto:chestermendhamfoodpantry@gmail.com">chestermendhamfoodpantry@gmail.com</a>. You can also message us on Facebook. Our phone, (862) 419-3373, isn't answered regularly, so email is best.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact" aria-label="Contact">
+  <div class="island">
+    <div class="rule"></div>
+    <h1>Contact us</h1>
+    <p class="lede">Email is the fastest way to reach us. If you're in need of assistance, reach out by email or Facebook and we'll get back to you.</p>
+    <div class="fact-row">
+      <div class="fact"><b>Email</b><span><a href="mailto:chestermendhamfoodpantry@gmail.com">chestermendhamfoodpantry@gmail.com</a></span></div>
+      <div class="fact"><b>Phone</b><span><a href="tel:+18624193373">(862) 419-3373</a><br>Not answered regularly, so email is quicker.</span></div>
+      <div class="fact"><b>Hours</b><span>Wednesdays, 9-11 AM<br>Holiday hours vary.</span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="island">
+      <h2>Find us</h2>
+      <p><strong>Pantry location</strong><br>100 North Road<br>Chester, NJ 07930<br><span class="muted">In Highlands Ridge Park, at the back of the Highlands Building.</span></p>
+      <p><strong>Mailing address</strong><br>P.O. Box 694<br>Chester, NJ 07930<br><span class="muted">Use this for correspondence and monetary donations. We can't receive mail at the pantry itself.</span></p>
+      <div class="btn-row">
+        <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=100+North+Road+Chester+NJ+07930" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <h2 style="margin-top:22px">Follow along</h2>
+      <div class="btn-row" style="margin-top:8px">
+        <a class="btn secondary" href="https://www.facebook.com/ChesterMendham-Food-Pantry-609816675732697/" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn secondary" href="https://www.instagram.com/chestermendhamFP" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="island">
+      <h2>Send us a message</h2>
+      <p class="muted">This opens your email app with the message addressed to the pantry. Nothing is sent until you press send there.</p>
+      <form class="contact" id="contactForm">
+        <label>Your name
+          <input type="text" id="cfName" autocomplete="name" required>
+        </label>
+        <label>Your email
+          <input type="email" id="cfEmail" autocomplete="email" required>
+        </label>
+        <label>Message
+          <textarea id="cfMsg" rows="5" required></textarea>
+        </label>
+        <button class="btn" type="submit">Write email to the pantry</button>
+      </form>
+      <p class="muted" style="margin-top:14px">Need food assistance? The <a href="#get-help">intake form</a> is the best first step, with English and Spanish available.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>Chester Mendham Food Pantry</h3>
+      <p class="muted">Supplemental food, toiletries, and household supplies for neighbors in need in the Chesters and Mendhams. A volunteer-run nonprofit, directed by Jacki Spinelli.</p>
+      <p class="muted">100 North Road, Chester, NJ 07930<br>Mail: P.O. Box 694, Chester, NJ 07930<br>Wednesdays 9-11 AM · <a href="tel:+18624193373">(862) 419-3373</a><br><a href="mailto:chestermendhamfoodpantry@gmail.com">chestermendhamfoodpantry@gmail.com</a></p>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#get-help">Get help</a></li>
+        <li><a href="#donate">Donate money</a></li>
+        <li><a href="#food-donations">Donate food &amp; supplies</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>More</h3>
+      <ul>
+        <li><a href="#partners">Our partners</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#faq">Common questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://www.facebook.com/ChesterMendham-Food-Pantry-609816675732697/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/chestermendhamFP" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p><strong>Concept prototype</strong>: a sample redesign prepared for the Chester Mendham Food Pantry. This is not their official website; for the real thing, visit <a href="https://www.chestermendhamfp.com/" target="_blank" rel="noopener">chestermendhamfp.com</a>. Donation and intake links on this page point to the pantry's real forms.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PAGES = ["home","get-help","donate","food-donations","volunteer","partners","about","faq","contact"];
+  var TITLES = {
+    "home":"Chester Mendham Food Pantry - website concept",
+    "get-help":"Get help - Chester Mendham Food Pantry (concept)",
+    "donate":"Donate money - Chester Mendham Food Pantry (concept)",
+    "food-donations":"Donate food & supplies - Chester Mendham Food Pantry (concept)",
+    "volunteer":"Volunteer - Chester Mendham Food Pantry (concept)",
+    "partners":"Our partners - Chester Mendham Food Pantry (concept)",
+    "about":"About us - Chester Mendham Food Pantry (concept)",
+    "faq":"Common questions - Chester Mendham Food Pantry (concept)",
+    "contact":"Contact - Chester Mendham Food Pantry (concept)"
+  };
+  var nav = document.getElementById("mainNav");
+  var menuBtn = document.getElementById("menuToggle");
+
+  function currentPage(){
+    var h = (location.hash || "#home").replace("#","");
+    return PAGES.indexOf(h) >= 0 ? h : "home";
+  }
+  function showPage(scroll){
+    var page = currentPage();
+    PAGES.forEach(function(p){
+      document.getElementById("page-" + p).classList.toggle("active", p === page);
+    });
+    var links = nav.querySelectorAll("a[data-page]");
+    for (var i = 0; i < links.length; i++){
+      if (links[i].getAttribute("data-page") === page) links[i].setAttribute("aria-current","page");
+      else links[i].removeAttribute("aria-current");
+    }
+    document.title = TITLES[page];
+    if (scroll) window.scrollTo(0, 0);
+  }
+  function closeMenu(){
+    nav.hidden = true;
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent = "Menu ☰";
+  }
+  menuBtn.addEventListener("click", function(){
+    var open = nav.hidden;
+    nav.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "Close ✕" : "Menu ☰";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !nav.hidden){ closeMenu(); menuBtn.focus(); }
+  });
+  window.addEventListener("hashchange", function(){ showPage(true); });
+  showPage(false);
+
+  // Theme: light by default, dark only when the visitor asks for it.
+  var themeBtn = document.getElementById("themeToggle");
+  themeBtn.addEventListener("click", function(){
+    var dark = document.body.getAttribute("data-theme") === "dark";
+    if (dark){
+      document.body.removeAttribute("data-theme");
+      themeBtn.textContent = "Dark";
+      themeBtn.setAttribute("aria-pressed","false");
+    } else {
+      document.body.setAttribute("data-theme","dark");
+      themeBtn.textContent = "Light";
+      themeBtn.setAttribute("aria-pressed","true");
+    }
+  });
+
+  // Contact form composes an email in the visitor's own mail app.
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("cfName").value.trim();
+    var email = document.getElementById("cfEmail").value.trim();
+    var msg = document.getElementById("cfMsg").value.trim();
+    var subject = "Message from " + name + " (website concept)";
+    var body = msg + "\n\n- " + name + " (" + email + ")";
+    location.href = "mailto:chestermendhamfoodpantry@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
