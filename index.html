@@ -82,9 +82,11 @@
   nav.main a[aria-current="page"]{background:var(--green-tint); box-shadow:inset 3px 0 0 var(--green)}
 
   /* Pages + islands */
-  main{padding:22px 0 10px}
+  /* main also carries .wrap, whose padding shorthand outranks a plain
+     main selector, so target main.wrap to keep the gap below the header. */
+  main.wrap{padding-top:32px; padding-bottom:10px}
   @media (min-width:761px){
-    main{padding-top:40px}
+    main.wrap{padding-top:48px}
   }
   .page{display:none}
   .page.active{display:block}
